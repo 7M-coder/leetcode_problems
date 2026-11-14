@@ -37,7 +37,15 @@ function addTwoNumbers(l1: ListNode | null, l2: ListNode | null): ListNode | nul
   }
 
   console.log(calculateLinkTotal(head1), calculateLinkTotal(head2))
-  const total: number = Number(calculateLinkTotal(head1)) + Number(calculateLinkTotal(head2))
-  console.log(total)
+  const total: string = String(Number(calculateLinkTotal(head1)) + Number(calculateLinkTotal(head2)))
+
+  console.log(total.split(""))
+  const resultList: ListNode = total.split("").reduce((acc, current, index): ListNode => {
+    new ListNode(Number(current), acc)
+    return acc
+  }, new ListNode(Number(total[0])))
+
+  console.log(resultList)
+
 };
 addTwoNumbers(head1, head2)
