@@ -41,7 +41,7 @@ function addTwoNumbers(l1: ListNode | null, l2: ListNode | null): ListNode | nul
 
   console.log(total.split(""))
   const resultList: ListNode = total.split("").reduce((acc, current, index): ListNode => {
-    new ListNode(Number(current), acc)
+    new ListNode(Number(current), acc) // this is not saved and removed after the round
     return acc
   }, new ListNode(Number(total[0])))
 
