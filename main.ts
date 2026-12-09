@@ -27,7 +27,7 @@ const node4: ListNode = new ListNode(6, node3)
 const head2: ListNode = new ListNode(4, node4)
 function addTwoNumbers(l1: ListNode | null, l2: ListNode | null): ListNode | null {
   const calculateLinkTotal = (list: ListNode): string => {
-    let total:string = '';
+    let total: string = '';
     let pointer: ListNode | null = list
     while (pointer?.val != null) {
       total += pointer.val
@@ -37,15 +37,16 @@ function addTwoNumbers(l1: ListNode | null, l2: ListNode | null): ListNode | nul
   }
 
   console.log(calculateLinkTotal(head1), calculateLinkTotal(head2))
-  const total: string = String(Number(calculateLinkTotal(head1)) + Number(calculateLinkTotal(head2)))
+  const total: string[] = String(Number(calculateLinkTotal(head1)) + Number(calculateLinkTotal(head2))).split("").reverse()
+  const list: ListNode[] = total.map((current, index, arr) => {
+    if (index === arr.length - 1) return new ListNode(Number(current))
+    else return new ListNode(Number(current), new ListNode(Number(arr[index + 1])))
+  })
+  console.log(total)
+  console.log(list)
 
-  console.log(total.split(""))
-  const resultList: ListNode = total.split("").reduce((acc, current, index): ListNode => {
-    new ListNode(Number(current), acc) // this is not saved and removed after the round
-    return acc
-  }, new ListNode(Number(total[0])))
+  return list[0]
 
-  console.log(resultList)
 
 };
 addTwoNumbers(head1, head2)
